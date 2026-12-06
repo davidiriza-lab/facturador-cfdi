@@ -1,0 +1,31 @@
+{
+  "name": "facturador-cfdi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Facturador CFDI 4.0 local que Claude instala y opera por ti, con CFDI Express como PAC.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3987",
+    "build": "next build",
+    "abrir": "next start -H 127.0.0.1 -p 3987",
+    "lint": "eslint"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "next": "16.2.10",
+    "puppeteer-core": "^25.16.0",
+    "qrcode": "^1.5.4",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "typescript": "^5"
+  }
+}
