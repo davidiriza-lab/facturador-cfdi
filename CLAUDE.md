@@ -16,7 +16,7 @@ La persona que te habla casi nunca es programadora. Háblale claro y en su idiom
 ## Cómo abrir el facturador
 
 1. ¿Ya está corriendo? `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3987/api/configurar` (200 = sí).
-2. Si no: en la carpeta del proyecto, si falta `node_modules/` corre `npm install`; si falta `.next/` corre `npm run build`. Luego arráncalo en segundo plano con `npm run abrir`.
+2. Si no: en la carpeta del proyecto, si falta `node_modules/` corre `npm install`; si falta `.next/` corre `npm run build` (si falla, repítelo una vez antes de tocar nada). Luego arráncalo en segundo plano con `npm run abrir`.
 3. Ábrele la página: `open http://127.0.0.1:3987` en Mac, `start http://127.0.0.1:3987` en Windows.
 
 Si cambias código o actualizas el proyecto, corre `npm run build` antes de arrancar.

@@ -29,7 +29,15 @@ Corre `node -v`. Hace falta la versión 20.9 o más nueva.
 
 La carpeta es `~/Facturador` (en Windows, `Facturador` dentro de su carpeta de usuario).
 
-**Si la carpeta ya existe**, revisa si es una instalación anterior (trae `package.json` y `CLAUDE.md`). Pregúntale si la actualizas. Su carpeta `privado/` se conserva: el paquete no la trae. Si dice que no, salta al paso 4.
+**Si la carpeta ya existe**, revisa si es una instalación anterior (trae `package.json` y `CLAUDE.md`). Pregúntale si la actualizas. Si dice que no, salta al paso 4. Si dice que sí, borra la versión vieja **conservando su carpeta `privado/`** (ahí están sus datos, su llave y su sello) y sigue con la descarga:
+
+```bash
+D="$HOME/Facturador"
+find "$D" -mindepth 1 -maxdepth 1 ! -name privado -exec rm -rf {} +
+ls -A "$D"
+```
+
+Después de ese comando solo debe quedar `privado` (o nada).
 
 Descarga sin necesidad de git:
 
@@ -45,16 +53,20 @@ Debes ver `CLAUDE.md`, `package.json`, `app` y `lib`. Si no, revisa la conexión
 ## 3. Instalar y compilar
 
 ```bash
-cd "$HOME/Facturador" && npm install --no-audit --no-fund && npm run build
+cd "$HOME/Facturador" && export NEXT_TELEMETRY_DISABLED=1 && npm install --no-audit --no-fund && npm run build
 ```
 
-Tarda uno o dos minutos. Si falla, lee el error, corrígelo y repite. No sigas con una instalación a medias.
+Tarda uno o dos minutos. Los avisos de paquetes obsoletos (`deprecated`) o de una versión nueva de npm no importan: ignóralos. Si el build falla, repítelo una vez tal cual; si vuelve a fallar, lee el error y corrígelo. No sigas con una instalación a medias.
 
 ## 4. Instalar el atajo para cualquier chat
 
 Así la persona puede decir "hazme una factura" desde cualquier conversación de Claude, sin abrir esta carpeta.
 
-Lee `~/Facturador/skill/facturador/SKILL.md`, reemplaza cada `RUTA_DEL_FACTURADOR` por la ruta absoluta de la carpeta (por ejemplo `/Users/nombre/Facturador`) y guarda el resultado en `~/.claude/skills/facturador/SKILL.md` con tu herramienta para escribir archivos. Si ese archivo ya existe y es distinto, pregúntale antes de reemplazarlo.
+Antes, avísale: "Claude te va a pedir permiso para guardar un archivo en tu carpeta de Claude; apruébalo". Es normal: Claude Code pide permiso para escribir ahí.
+
+Lee `~/Facturador/skill/facturador/SKILL.md`, reemplaza cada `RUTA_DEL_FACTURADOR` por la ruta absoluta de la carpeta (por ejemplo `/Users/nombre/Facturador`) y guarda el resultado en `~/.claude/skills/facturador/SKILL.md` con tu herramienta para escribir archivos. Si ese archivo ya existe y es distinto, pregúntale antes de reemplazarlo. Si no da el permiso, sigue sin el atajo: puede facturar desde la página.
+
+El atajo funciona a partir del siguiente chat que abra; en este no hace falta, porque tú ya tienes las instrucciones.
 
 ## 5. Configurar
 
@@ -64,7 +76,7 @@ Lee `~/Facturador/CLAUDE.md` completo y sigue la sección **"Configurar por prim
 
 Cuando la página diga "conectado", dile en pocas líneas:
 
-- Para facturar: abrir http://127.0.0.1:3987 o decirle a Claude "hazme una factura a…" en cualquier chat.
+- Para facturar: abrir http://127.0.0.1:3987 o decirle a Claude "hazme una factura a…" en cualquier chat nuevo.
 - Si reinicia la computadora, el facturador se apaga: basta con decirle a Claude "abre mi facturador".
 - Sus facturas se guardan en la carpeta que eligió y también quedan en su cuenta de CFDI Express.
 - La carpeta `~/Facturador/privado` tiene su llave y su sello digital: que no la comparta.
